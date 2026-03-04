@@ -44,9 +44,9 @@ urls.Changelog = "https://github.com/jojoh42/aa-fc-tools3"
 urls."Issue / Bug Reports" = "https://github.com/jojoh42/aa-fc-tools3/issues"
 
 [tool.hatch.version]
-path = "aa_fc_tools/__init__.py"
+path = "aa-fc-tools/__init__.py"
 
 [tool.hatch.build]
 include = [
-    "/aa_fc_tools",
+    "/aa-fc-tools",
 ]
