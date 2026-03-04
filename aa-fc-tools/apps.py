@@ -1,16 +1,14 @@
 """App Configuration"""
 
-# Third Party
-# AA Example App
-from example import __version__
-
 # Django
 from django.apps import AppConfig
 
+from . import __version__
 
-class ExampleConfig(AppConfig):
+
+class AaFcToolsConfig(AppConfig):
     """App Config"""
 
-    name = "aa-fc-tools"
-    label = "aa-fc-tools"
-    verbose_name = f"aa-fc-tools App v{__version__}"
+    name = "aa_fc_tools"
+    label = "aa_fc_tools"
+    verbose_name = f"FC Tools v{__version__}"

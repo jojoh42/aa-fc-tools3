@@ -10,11 +10,10 @@ Test settings
 
 from .base import *
 
-PACKAGE = "example"
+PACKAGE = "aa_fc_tools"
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/1.10/howto/static-files/
-# STATICFILES_DIRS = [os.path.join(PROJECT_DIR, f"{PACKAGE}/static")]
 STATICFILES_DIRS = [
     f"{PACKAGE}/static",
 ]
@@ -63,6 +62,7 @@ NOTIFICATIONS_MAX_PER_USER = 50
 # Add any additional apps to this list.
 INSTALLED_APPS += [
     PACKAGE,
+    "afat",
 ]
 
 # By default, apps are prevented from having public views for security reasons.

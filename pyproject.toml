@@ -38,14 +38,15 @@ dynamic = [
 ]
 dependencies = [
     "allianceauth>=4.3.1,<5",
+    "allianceauth-afat",
 ]
 urls.Changelog = "https://github.com/jojoh42/aa-fc-tools3"
 urls."Issue / Bug Reports" = "https://github.com/jojoh42/aa-fc-tools3/issues"
 
 [tool.hatch.version]
-path = "aa-fc-tools/__init__.py"
+path = "aa_fc_tools/__init__.py"
 
 [tool.hatch.build]
 include = [
-    "/aa-fc-tools",
+    "/aa_fc_tools",
 ]

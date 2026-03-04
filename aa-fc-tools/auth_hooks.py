@@ -1,9 +1,5 @@
 """Hook into Alliance Auth"""
 
-# Third Party
-# AA Example App
-from example import urls
-
 # Django
 from django.utils.translation import gettext_lazy as _
 
@@ -11,38 +7,32 @@ from django.utils.translation import gettext_lazy as _
 from allianceauth import hooks
 from allianceauth.services.hooks import MenuItemHook, UrlHook
 
+from . import urls
 
-class ExampleMenuItem(MenuItemHook):
-    """This class ensures only authorized users will see the menu entry"""
+
+class FcToolsMenuItem(MenuItemHook):
+    """Menu item for FC Tools"""
 
     def __init__(self):
-        # setup menu entry for sidebar
         MenuItemHook.__init__(
             self,
-            _("aa-fc-tools App"),
-            "fas fa-cube fa-fw",
-            "aa-fc-tools:index",
-            navactive=["aa-fc-tools:"],
+            _("FC Tools"),
+            "fas fa-chart-line fa-fw",
+            "aa_fc_tools:dashboard",
+            navactive=["aa_fc_tools:"],
         )
 
     def render(self, request):
-        """Render the menu item"""
-
-        if request.user.has_perm("aa-fc-tools.basic_access"):
+        if request.user.has_perm("aa_fc_tools.basic_access"):
             return MenuItemHook.render(self, request)
-
         return ""
 
 
 @hooks.register("menu_item_hook")
 def register_menu():
-    """Register the menu item"""
-
-    return ExampleMenuItem()
+    return FcToolsMenuItem()
 
 
 @hooks.register("url_hook")
 def register_urls():
-    """Register app urls"""
-
-    return UrlHook(urls, "aa-fc-tools", r"^aa-fc-tools/")
+    return UrlHook(urls, "aa_fc_tools", r"^fc-tools/")
