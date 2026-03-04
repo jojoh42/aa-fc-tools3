@@ -1,5 +1,5 @@
-appname = example
-package = example
+appname = aa-fc-tools
+package = aa-fc-tools
 
 # Default goal
 .DEFAULT_GOAL := help

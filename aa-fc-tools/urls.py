@@ -1,12 +1,13 @@
 """App URLs"""
 
-# Django
-from django.urls import path
-
+# Third Party
 # AA Example App
 from example import views
 
-app_name: str = "example"
+# Django
+from django.urls import path
+
+app_name: str = "aa-fc-tools"
 
 urlpatterns = [
     path("", views.index, name="index"),
