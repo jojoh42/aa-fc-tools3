@@ -1,0 +1,112 @@
+{% extends "allianceauth/base.html" %}
+{% load i18n %}
+{% load humanize %}
+
+{% block page_title %}FC Tools Dashboard{% endblock %}
+
+{% block content %}
+<div class="col-md-12">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>FC Statistik: {{ selected_date|date:"F Y" }}</h1>
+
+        <form method="get" class="form-inline">
+            <label class="mr-2">Monat:</label>
+            <input type="month" name="month" class="form-control mr-2" value="{{ selected_date|date:'Y-m' }}">
+            <button type="submit" class="btn btn-primary">Anzeigen</button>
+        </form>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="panel panel-default">
+                <div class="panel-heading">Top FCs (Anzahl Flotten)</div>
+                <table class="table table-striped table-hover">
+                    <thead>
+                        <tr>
+                            <th>FC</th>
+                            <th class="text-right">Flotten</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in fc_stats %}
+                        <tr>
+                            <td>{{ row.character__character_name }}</td>
+                            <td class="text-right">{{ row.fleet_count }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="2" class="text-center text-muted">Keine Daten</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="panel panel-default">
+                <div class="panel-heading">Doktrin Nutzung & Ø Piloten</div>
+                <table class="table table-striped table-hover">
+                    <thead>
+                        <tr>
+                            <th>Doktrin / Flotten Name</th>
+                            <th class="text-right">Geflogen</th>
+                            <th class="text-right">Ø Piloten</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in doctrine_stats %}
+                        <tr>
+                            <td>{{ row.name }}</td>
+                            <td class="text-right">{{ row.count }}</td>
+                            <td class="text-right">{{ row.avg_pilots|floatform:1 }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="3" class="text-center text-muted">Keine Daten</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="panel panel-default">
+                <div class="panel-heading">Detail: Welcher FC fliegt was?</div>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped" id="detail-table">
+                        <thead>
+                            <tr>
+                                <th>FC</th>
+                                <th>Doktrin / Flotte</th>
+                                <th class="text-right">Anzahl</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in fc_doctrine_stats %}
+                            <tr>
+                                <td>{{ row.character__character_name }}</td>
+                                <td>{{ row.fleet }}</td>
+                                <td class="text-right">{{ row.count }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr><td colspan="3" class="text-center text-muted">Keine Daten</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_javascript %}
+    {% include "bundles/datatables-js.html" %}
+    <script>
+        $(document).ready(function() {
+            $('#detail-table').DataTable({
+                "order": [[ 0, "asc" ], [ 2, "desc" ]]
+            });
+        });
+    </script>
+{% endblock %}
